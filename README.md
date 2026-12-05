@@ -6,15 +6,15 @@ Homebrew Tap for [FocusLedger](https://github.com/M3lch1or/FocusLedger).
 
 ```sh
 brew tap M3lch1or/tap
-brew install --cask --no-quarantine M3lch1or/tap/focusledger
+brew install --cask M3lch1or/tap/focusledger
 ```
 
 If Homebrew 7+ prompts you to trust the tap first, run `brew trust m3lch1or/tap` and retry `brew install`.
 
+Because releases are currently ad-hoc signed without Apple Developer ID notarization (and Homebrew 7+ removed `--no-quarantine`), run `xattr -cr /Applications/FocusLedger.app` (or click **Open Anyway** in **System Settings → Privacy & Security**) if macOS blocks the first launch.
+
 ## Upgrade
 
 ```sh
-brew update && brew upgrade --cask --no-quarantine focusledger
+brew update && brew upgrade --cask focusledger
 ```
-
-> `--no-quarantine` is required because releases are currently ad-hoc signed without an Apple Developer ID notarization certificate. If you configure `export HOMEBREW_CASK_OPTS="--no-quarantine"` in your shell profile, you can omit `--no-quarantine`.
